@@ -85,8 +85,12 @@ def _format_delta(minutes_remaining: float) -> str:
 
 def _get_active_account() -> str | None:
     """Read the active gcloud account from the default configuration."""
+    try:
+        named_config = (GCLOUD_DIR / "active_config").read_text().strip() or "default"
+    except FileNotFoundError:
+        named_config = "default"
     config = configparser.ConfigParser()
-    config.read(GCLOUD_DIR / "configurations" / "config_default")
+    config.read(GCLOUD_DIR / "configurations" / f"config_{named_config}")
     return config.get("core", "account", fallback=None)
 
 
