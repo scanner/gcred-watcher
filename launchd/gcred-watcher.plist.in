@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template for the per-user LaunchAgent.  `make install` substitutes the
+  @...@ markers with absolute paths (launchd expands neither ~ nor $HOME,
+  and its PATH does not include the directory uv lives in) and writes the
+  result to ~/Library/LaunchAgents/.
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>@LABEL@</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>@UV@</string>
+      <string>run</string>
+      <string>--script</string>
+      <string>@SCRIPT@</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>@INSTALL_DIR@</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <!-- Restart after a crash, but stay quit after "Quit" (exit 0). -->
+    <key>KeepAlive</key>
+    <dict>
+      <key>SuccessfulExit</key>
+      <false/>
+    </dict>
+    <key>ThrottleInterval</key>
+    <integer>15</integer>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>LimitLoadToSessionType</key>
+    <string>Aqua</string>
+    <key>StandardOutPath</key>
+    <string>@LOG@</string>
+    <key>StandardErrorPath</key>
+    <string>@LOG@</string>
+  </dict>
+</plist>
